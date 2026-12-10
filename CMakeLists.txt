@@ -199,6 +199,6 @@ endfunction()
 # =========================================================================
 # SECTION 6: TARGETS & SUBDIRECTORIES
 # =========================================================================
-add_app_target(${PROJECT_NAME} src/main.cpp)
+add_app_target(${PROJECT_NAME} src/main.cpp src/database.cpp)
 
 # add_subdirectory(src/1-getting-started)
