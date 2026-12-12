@@ -3,6 +3,7 @@
 
 #include <string>
 #include <array>
+#include <iostream>
 
 #define ScreenWidth 600
 #define ScreenHeight 800
@@ -53,7 +54,7 @@ class Word{
 void renderGrid(Vector2 initpos, Vector2 size){
     for(int i{0}; i<size.x; i++){
         for(int j{0}; j<size.y; j++){
-            DrawRectangleLinesEx({initpos.x + (i*75), initpos.y + (j*75), DefaultTileSize, DefaultTileSize}, 3.0f, LIGHTGRAY);
+            DrawRectangleLinesEx({initpos.x + (i*75), initpos.y + (j*75), DefaultTileSize, DefaultTileSize}, 2.0f, LIGHTGRAY);
         }
     }
 }
@@ -63,29 +64,16 @@ int main(void){
     WordDict wordDict{};
     wordDict.loadfile(RESOURCE_DIR "valid-wordle-words.txt");
 
+
     InitWindow(ScreenWidth, ScreenHeight, "basic window");
-
-    SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
-
-    // -----------
-    Vector2 rectpos{ScreenWidth/2.0f - 50.0f,ScreenHeight/2.0f - 50.0f};
-    int rectspeed{5};
-
+    SetTargetFPS(60);
 
 
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
     {
-        if(IsKeyDown(KEY_W)){
-            rectpos.y -= rectspeed * GetFrameTime();
-        } else if (IsKeyDown(KEY_S)) {
-            rectpos.y += rectspeed * GetFrameTime();
-        }
-        if(IsKeyDown(KEY_A)){
-            rectpos.x -= rectspeed * GetFrameTime();
-        } else if (IsKeyDown(KEY_D)) {
-            rectpos.x += rectspeed * GetFrameTime();
-        }
+
+
 
         Word testword{"HELLO",std::array<int, 5>{0,0,0,1,2}};
         // Draw

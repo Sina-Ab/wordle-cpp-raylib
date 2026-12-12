@@ -13,9 +13,10 @@ class WordDict{
     private:
         std::vector<Word5> m_validWords{};
 
-        std::optional<Word5> toWord5(std::string_view str);
+
 
     public:
+        std::optional<Word5> toWord5(std::string_view str);
         bool loadfile(const std::string& path);
         bool isvalid(std::string_view guess);
 
